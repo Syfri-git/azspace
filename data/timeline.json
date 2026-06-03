@@ -1,0 +1,29 @@
+[
+  {
+    "date": "22 April 2026",
+    "title": "The First Contact",
+    "description": "We met for the first time on Slowly. We never expected to be where we are now.",
+    "emoji": "✉️",
+    "highlight": true
+  },
+  {
+    "date": "15 May 2026",
+    "title": "First Texts",
+    "description": "We finally managed to reach out on WeChat.",
+    "emoji": "💬"
+  },
+  {
+    "date": "19 May 2026",
+    "title": "The Beginning of the Story",
+    "description": "We decided to start a relationship. It feels like we are each other's soulmate now.",
+    "emoji": "❤️",
+    "highlight": true
+  },
+  {
+    "date": "To Be Written",
+    "title": "The Next Chapter",
+    "description": "Our story is still being written, one day at a time…",
+    "emoji": "✨",
+    "upcoming": true
+  }
+]

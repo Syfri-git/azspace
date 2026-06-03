@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnaud &amp; Zoey Space</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Starfield canvas (fixed background) -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- ══════════════════════════════════════
+       SIDEBAR NAVIGATION
+  ══════════════════════════════════════ -->
+  <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-top">
+      <div class="sidebar-logo">
+        <span class="logo-a">A</span>
+        <span class="logo-heart">♡</span>
+        <span class="logo-z">Z</span>
+      </div>
+      <p class="logo-sub">our little space</p>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li>
+        <a href="#home" class="nav-link active" data-section="home">
+          <span class="nav-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 3.22l-7 6.3V17h4.5v-4h5v4H17V9.52L10 3.22z"/></svg>
+          </span>
+          <span class="nav-label">Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="#story" class="nav-link" data-section="story">
+          <span class="nav-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1a9 9 0 100 18A9 9 0 0010 1zm.75 4.5v4.69l3.53 3.53-1.06 1.06-3.97-3.97V5.5h1.5z"/></svg>
+          </span>
+          <span class="nav-label">Our Story</span>
+        </a>
+      </li>
+      <li>
+        <a href="#gallery" class="nav-link" data-section="gallery">
+          <span class="nav-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 4a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V4zm2 0v7.586l2.293-2.293a1 1 0 011.414 0L10 11.586l2.293-2.293a1 1 0 011.414 0L16 11.586V4H4zm0 12h12v-2.586l-2.293-2.293L11.414 13.5a1 1 0 01-1.414 0L7.707 11.207 4 14.914V16z"/></svg>
+          </span>
+          <span class="nav-label">Gallery</span>
+        </a>
+      </li>
+      <li>
+        <a href="#world" class="nav-link" data-section="world">
+          <span class="nav-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1a9 9 0 100 18A9 9 0 0010 1zM3.09 9H5a11 11 0 012.28-5.47A7.005 7.005 0 003.09 9zM10 3c-.35 0-1.42 1.03-2.17 3H10V3zm0 4h-2.53A14.1 14.1 0 007.06 9H10V7zm0 3H7.06c.06.67.15 1.34.28 2H10v-2zm0 3H7.53C8.25 15.29 9.4 16.8 10 17v-4zm1 4c.6-.2 1.75-1.71 2.47-4H11v4zm0-5h2.66c.13-.66.22-1.33.28-2H11v2zm0-3h2.94a14.1 14.1 0 00-.41-2H11v2zm0-3h2.17C12.42 4.03 11.35 3 11 3v3zm1.72-.47A11 11 0 0115 9h1.91a7.005 7.005 0 00-4.19-5.47zM15 11h-1.91a11 11 0 01-2.28 5.47A7.005 7.005 0 0015 11zm-8.81 5.47A11 11 0 015 11H3.09a7.005 7.005 0 004.1 5.47z"/></svg>
+          </span>
+          <span class="nav-label">Our World</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <span class="sidebar-heart-beat">♥</span>
+    </div>
+  </nav>
+
+  <!-- Mobile top bar -->
+  <header class="mobile-header" id="mobile-header">
+    <span class="mobile-logo">A <span class="mobile-heart">♡</span> Z</span>
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+  <!-- Mobile nav overlay -->
+  <div class="mobile-nav-overlay" id="mobile-overlay" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li><a href="#home"    class="mobile-nav-link" data-section="home">Home</a></li>
+      <li><a href="#story"   class="mobile-nav-link" data-section="story">Our Story</a></li>
+      <li><a href="#gallery" class="mobile-nav-link" data-section="gallery">Gallery</a></li>
+      <li><a href="#world"   class="mobile-nav-link" data-section="world">Our World</a></li>
+    </ul>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <main class="main-content" id="main">
+
+    <!-- ─── HOME ─── -->
+    <section id="home" class="section section-home">
+      <div class="home-deco-rings" aria-hidden="true">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+      <div class="home-content">
+        <p class="home-eyebrow">welcome to our little corner of the universe</p>
+        <h1 class="home-title">
+          <span class="ht-name" id="home-name1">Arnaud</span>
+          <span class="ht-amp">&amp;</span>
+          <span class="ht-name" id="home-name2">Zoey</span>
+        </h1>
+        <p class="home-tagline" id="home-tagline">A love story written across continents</p>
+        <p class="home-text">Two hearts, two time zones, one story.<br>This is our space — private, warm, and entirely ours.</p>
+        <div class="home-scroll-cue" aria-hidden="true">
+          <span>scroll to explore</span>
+          <div class="scroll-arrow"></div>
+        </div>
+      </div>
+      <!-- Floating hearts (CSS animated) -->
+      <div class="floating-hearts" aria-hidden="true">
+        <span class="fh fh-1">♡</span>
+        <span class="fh fh-2">♡</span>
+        <span class="fh fh-3">♡</span>
+        <span class="fh fh-4">✦</span>
+        <span class="fh fh-5">♡</span>
+      </div>
+    </section>
+
+    <!-- ─── OUR STORY (Timers + Timeline) ─── -->
+    <section id="story" class="section section-story">
+      <div class="section-inner reveal-target">
+
+        <header class="section-header">
+          <p class="section-eyebrow">Forever</p>
+          <h2 class="section-title">Our Story</h2>
+          <p class="section-subtitle">Every second together is a treasure</p>
+        </header>
+
+        <!-- Timers -->
+        <div class="timers-grid">
+          <!-- Together counter -->
+          <div class="timer-card tc-together">
+            <div class="tc-header">
+              <span class="tc-icon">💞</span>
+              <span class="tc-label">We've been together for</span>
+            </div>
+            <div class="tc-display">
+              <div class="tc-unit"><span class="tc-val" id="t-days">0</span><span class="tc-uname">days</span></div>
+              <span class="tc-sep">:</span>
+              <div class="tc-unit"><span class="tc-val" id="t-hours">00</span><span class="tc-uname">hrs</span></div>
+              <span class="tc-sep">:</span>
+              <div class="tc-unit"><span class="tc-val" id="t-min">00</span><span class="tc-uname">min</span></div>
+              <span class="tc-sep">:</span>
+              <div class="tc-unit"><span class="tc-val" id="t-sec">00</span><span class="tc-uname">sec</span></div>
+            </div>
+          </div>
+
+          <!-- Meeting countdown -->
+          <div class="timer-card tc-meeting">
+            <div class="tc-header">
+              <span class="tc-icon">✈️</span>
+              <span class="tc-label" id="meeting-label">Until we meet again</span>
+            </div>
+            <div class="tc-display" id="meeting-display">
+              <div class="tc-unit"><span class="tc-val" id="m-days">0</span><span class="tc-uname">days</span></div>
+              <span class="tc-sep">:</span>
+              <div class="tc-unit"><span class="tc-val" id="m-hours">00</span><span class="tc-uname">hrs</span></div>
+              <span class="tc-sep">:</span>
+              <div class="tc-unit"><span class="tc-val" id="m-min">00</span><span class="tc-uname">min</span></div>
+              <span class="tc-sep">:</span>
+              <div class="tc-unit"><span class="tc-val" id="m-sec">00</span><span class="tc-uname">sec</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-wrapper">
+          <h3 class="timeline-heading">
+            <span class="tl-deco">✦</span>
+            <span>Our Journey Together</span>
+            <span class="tl-deco">✦</span>
+          </h3>
+          <div class="timeline" id="timeline" aria-label="Timeline of our story">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── GALLERY ─── -->
+    <section id="gallery" class="section section-gallery">
+      <div class="section-inner reveal-target">
+
+        <header class="section-header">
+          <p class="section-eyebrow">our moments</p>
+          <h2 class="section-title">Gallery</h2>
+          <p class="section-subtitle">Frozen in time, alive in our hearts</p>
+        </header>
+
+        <div class="masonry-gallery" id="gallery-container" aria-label="Photo gallery">
+          <!-- Injected by JS -->
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- ─── OUR WORLD (Map + Time + Weather) ─── -->
+    <section id="world" class="section section-world">
+      <div class="section-inner reveal-target">
+
+        <header class="section-header">
+          <p class="section-eyebrow">across the globe</p>
+          <h2 class="section-title">Our World</h2>
+          <p class="section-subtitle">Separated by distance, united by love</p>
+        </header>
+
+        <div class="distance-badge" id="distance-badge">
+          <span class="db-icon">📍</span>
+          <span id="distance-text">Calculating distance…</span>
+        </div>
+
+        <div class="map-wrapper">
+          <div id="map" role="region" aria-label="World map showing our locations"></div>
+        </div>
+
+        <!-- Time & Weather cards -->
+        <div class="world-cards" id="world-cards">
+          <!-- Injected by JS -->
+        </div>
+
+      </div>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- App -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "images": [
+    {
+      "src": "images/Collage.jpg",
+      "alt": "Baby us",
+      "caption": "The cutest couple ever."
+    },
+    {
+      "src": "images/MyLove.jpg",
+      "alt": "The prettiest",
+      "caption": "Just the prettiest woman ever."
+    },
+    {
+      "src": "images/Collage2.jpg",
+      "alt": "Kind words",
+      "caption": "The most meaningful words."
+    },
+    {
+      "src": "images/AI_Wallpaper.png",
+      "alt": "Wallpaper",
+      "caption": "A cute wallpaper made for us."
+    },
+    {
+      "src": "images/MyLove2.jpg",
+      "alt": "The cutest",
+      "caption": "The most perfect girlfriend."
+    }
+  ]
+}

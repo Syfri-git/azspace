@@ -1,0 +1,31 @@
+{
+  "couple": {
+    "person1": {
+      "name": "Arnaud",
+      "location": "Nice, France",
+      "lat": 43.7029,
+      "lon": 7.2866,
+      "timezone": "Europe/Paris",
+      "flag": "🇫🇷",
+      "color": "#6366f1"
+    },
+    "person2": {
+      "name": "Zoey",
+      "location": "Suzhou, China",
+      "lat": 31.3734,
+      "lon": 120.7275,
+      "timezone": "Asia/Shanghai",
+      "flag": "🇨🇳",
+      "color": "#a855f7"
+    }
+  },
+  "dates": {
+    "together_since": "2026-05-19T12:40:00",
+    "next_meeting": "2026-07-24T18:00:00",
+    "next_meeting_label": "Until we meet again ✈️"
+  },
+  "site": {
+    "title": "Arnaud & Zoey Space",
+    "tagline": "A love story written across continents"
+  }
+}
